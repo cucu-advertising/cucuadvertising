@@ -1,0 +1,9 @@
+# Everything in this folder is a build file whose name changes whenever its
+# content does, so browsers may keep it for a year without checking again.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

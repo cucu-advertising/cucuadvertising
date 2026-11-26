@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="intro-revealed">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/media/cucu-logo.webp" />
@@ -7,24 +7,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without holding up the first paint (text shows in a fallback face, then swaps). -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
-    <style>
-      /* Painted before any script runs so the opening never flashes the page.
-         Intro.jsx removes it; the animation is a failsafe if scripts never load. */
-      #cucu-intro-cover { position: fixed; inset: 0; z-index: 9999; background: #096037; animation: cucu-cover-out 0.4s 9s forwards; }
-      @keyframes cucu-cover-out { to { opacity: 0; visibility: hidden; } }
-    </style>
-    <noscript><style>#cucu-intro-cover { display: none; }</style></noscript>
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:wght@400;500;600;700&display=swap" />
+    </noscript>
     <title>Best Digital Marketing Agency in Hyderabad | Drive Growth with us. </title>
+    <meta name="description" content="CUCU Advertising is a Hyderabad agency for branding, digital marketing, content, films and websites, built to make brands noticed and help them grow." />
   </head>
   <body>
-    <div id="cucu-intro-cover" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -91,7 +91,7 @@ const MOCKUPS = [
 const Head = ({ num, label, children, side }) => (
   <div className="hy-head">
     <div>
-      <Reveal as="span" className="eyebrow hy-eyebrow"><span>{num}</span>{label}</Reveal>
+      {label && <Reveal as="span" className="eyebrow hy-eyebrow"><span>{num}</span>{label}</Reveal>}
       <Lines as="h2">{children}</Lines>
     </div>
     {side && <Reveal as="p" className="hy-head-side" delay={150}>{side}</Reveal>}
@@ -189,8 +189,6 @@ export const HarrysCaseStudy = ({ project }) => {
           {/* 01 — Logo design */}
           <section className="hy-logo" aria-label="Logo design">
             <Head
-              num="01"
-              label="Logo design"
               side="The Harry’s signature gives the restaurant a human presence. Its flowing script, open curves and sweeping strokes suggest the ease and confidence of a thoughtful host."
             >
               <>A signature,</>
@@ -271,7 +269,7 @@ export const HarrysCaseStudy = ({ project }) => {
           {/* 02 — Colors */}
           <section className="hy-colour" aria-label="Colour palette">
             <Head
-              num="02"
+              num="01"
               label="Colors"
               side="Ink Blue and Chalk form the core identity. Stone supports them through fine rules and secondary details. The palette takes its character from dark leather, warm paper and the composed atmosphere of a classic dining room."
             >
@@ -293,7 +291,7 @@ export const HarrysCaseStudy = ({ project }) => {
           {/* 03 — Typography: an Ink Blue chapter */}
           <section className="hy-type" aria-label="Typography">
             <Head
-              num="03"
+              num="02"
               label="Typography"
               side="The Harry’s script is the custom brand signature. Libre Franklin is the supporting type family for headlines, brand copy, menus and practical information. Its clear forms balance the expressive wordmark without competing with it."
             >
@@ -334,7 +332,7 @@ export const HarrysCaseStudy = ({ project }) => {
           {/* 04 — Mockups */}
           <section className="hy-mockups" aria-label="Mockups">
             <Head
-              num="04"
+              num="03"
               label="Mockups"
               side="Stationery brings the identity into the guest’s hands. The same signatures, palette, typography and spacing carry across each piece, and the signature pattern lines boxes, tissue and stationery backs."
             >

@@ -3,10 +3,11 @@ import { AnimatePresence } from "framer-motion";
 import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation, useParams, Navigate } from "react-router-dom";
 // Components
 import { Navbar } from "./components/Navbar";
-import { Intro } from "./components/Intro";
 import { onIntroDone } from "./motion/core";
 import { ComingSoon } from "./components/UIComponents";
 import gsap from "gsap";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { allProjects } from "./constants/projects";
 
@@ -14,7 +15,9 @@ import { allProjects } from "./constants/projects";
 gsap.registerPlugin(ScrollTrigger);
 
 // Pages (Lazy Loaded for Speed)
-const HomePage = React.lazy(() => import("./pages/HomePage").then(m => ({ default: m.HomePage })));
+// The homepage is where most visits start, so it ships with the main bundle
+// instead of waiting for a second download. Every other page loads on demand.
+import { HomePage } from "./pages/HomePage";
 const WorkPage = React.lazy(() => import("./pages/WorkPage").then(m => ({ default: m.WorkPage })));
 const ShowcasePage = React.lazy(() => import("./pages/ShowcasePage").then(m => ({ default: m.ShowcasePage })));
 const ClientsPage = React.lazy(() => import("./pages/ClientsPage").then(m => ({ default: m.ClientsPage })));
@@ -156,8 +159,6 @@ function AppContent() {
     const tick = (time) => lenis.raf(time * 1000); // convert to milliseconds
     gsap.ticker.add(tick);
 
-    // The opening sequence holds the page still until its curtain lifts.
-    if (document.documentElement.classList.contains("intro-lock")) lenis.stop();
 
     // Optional: Reset ScrollTrigger on refresh
     ScrollTrigger.refresh();
@@ -199,7 +200,6 @@ function AppContent() {
 
   return (
     <div className="font-sans bg-[#050505] min-h-screen text-[#F0F0F0] selection:bg-[#8CF2C6] selection:text-[#050505] overflow-x-clip">
-      <Intro />
       <Navbar />
 
       <div id="main">

@@ -15,10 +15,12 @@ export const finePointer = () =>
   window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // --- Intro hand-off -------------------------------------------------------
-// The intro curtain tells the page when it starts to lift so the first screen
-// can animate in underneath it, instead of finishing unseen behind the panel.
+// The site used to open on a branded loading screen, and the first screen
+// waited for it. That screen has been removed so the page shows at once: the
+// hand-off is now complete from the start, and anything that waits on it
+// (reveals marked `after: "intro"`) simply plays straight away.
 const listeners = new Set();
-let revealed = false;
+let revealed = true;
 
 export const introRevealed = () => revealed;
 
@@ -41,7 +43,7 @@ export const onIntroReveal = (fn) => {
 
 // Fired when the intro has fully left the screen.
 const doneListeners = new Set();
-let done = false;
+let done = true;
 
 export const markIntroDone = () => {
   if (done) return;

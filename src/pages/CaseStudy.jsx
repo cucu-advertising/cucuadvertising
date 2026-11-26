@@ -26,13 +26,13 @@ import "./portfolio.css";
      gallery[]                               further visuals
      films[] { title, subtitle, url }        films (no url = a labelled placeholder)
      filmFormat "vertical" | "horizontal"
-     logo { src, bg }, brandMark { src, alt }, identity     01 Logo design
+     logo { src, bg }, brandMark { src, alt }, identity     Logo (opens the identity story, unlabelled)
      logoVisual { src, alt }                                (the logo on its cover picture, when there is no logo file)
-     palette[] { name, hex }                                02 Colors
-     typeface { name, note }                                03 Typography
-     gallery[] (and subProjects[])                          04 Mockups
+     palette[] { name, hex }                                Colors
+     typeface { name, note }                                Typography
+     gallery[] (and subProjects[])                          Mockups
 
-   The four identity chapters always come in that order and are numbered as
+   The logo comes first, then the chapters in that order, numbered from 01 as
    they appear, so a project that has no palette yet simply has one chapter
    fewer: nothing is shown empty and nothing is made up.
      results[] { val, label }                numbers
@@ -377,7 +377,7 @@ export const CaseStudy = ({ project }) => {
   const mark = brandMark
     || (project.logo ? { src: project.logo.src, alt: `${title} logo`, bg: project.logo.bg } : null)
     || (project.logoVisual ? { ...project.logoVisual, fill: true } : null);
-  const chapters = [mark && "logo", palette.length > 0 && "colors", typeface && "type", gallery.length > 0 && "mockups"].filter(Boolean);
+  const chapters = [palette.length > 0 && "colors", typeface && "type", gallery.length > 0 && "mockups"].filter(Boolean);
   const num = (key) => two(chapters.indexOf(key) + 1);
   const label = (id, text) => (
     <Reveal as="span" className="eyebrow cs-chapter"><span>{num(id)}</span>{text}</Reveal>
@@ -432,7 +432,6 @@ export const CaseStudy = ({ project }) => {
         {mark ? (
           <section className={"cs-identity has-mark" + (identity ? "" : " is-brief")} aria-label="Logo design">
             <div>
-              {label("logo", "Logo design")}
               {identity ? (
                 <Reveal as="p" className="cs-identity-text" delay={100}>{identity}</Reveal>
               ) : (

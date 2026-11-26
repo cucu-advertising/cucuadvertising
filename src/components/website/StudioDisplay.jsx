@@ -27,7 +27,16 @@ export function StudioDisplay(){
     if(!host)return;
     let disposed=false,frame=0,cleanup=()=>{},restart=()=>{};
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    Promise.all([import('three'),import('three/addons/geometries/RoundedBoxGeometry.js'),import('three/addons/environments/RoomEnvironment.js')]).then(([T,{RoundedBoxGeometry},{RoomEnvironment}])=>{
+    // The 3D set is costly to build (lighting, shadows, shader compilation), so
+    // the page opens on a still image of the same television and the live one
+    // is only built once the visitor first moves, scrolls, touches or types.
+    // With reduced motion the still image stays.
+    if(motion.matches)return;
+    const EVENTS=['pointermove','pointerdown','touchstart','wheel','keydown','scroll'];
+    let started=false;
+    const start=()=>{if(started)return;started=true;EVENTS.forEach(e=>window.removeEventListener(e,start));build()};
+    EVENTS.forEach(e=>window.addEventListener(e,start,{passive:true}));
+    const build=()=>Promise.all([import('three'),import('three/addons/geometries/RoundedBoxGeometry.js'),import('three/addons/environments/RoomEnvironment.js')]).then(([T,{RoundedBoxGeometry},{RoomEnvironment}])=>{
       if(disposed)return;
       let renderer;
       try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})}catch{return}
@@ -47,7 +56,7 @@ export function StudioDisplay(){
       key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-5;key.shadow.camera.right=5;key.shadow.camera.top=5;key.shadow.camera.bottom=-5;key.shadow.bias=-.001;scene.add(key);
       const rim=new T.DirectionalLight(0x72d5a0,2.5);rim.position.set(4,2,-3);scene.add(rim);
       scene.add(new T.AmbientLight(0xadc8b5,.5));
-      const machine=new T.Group();scene.add(machine);
+      const machine=new T.Group();machine.rotation.set(.045,-.25,-.035);scene.add(machine);
       const green=new T.MeshPhysicalMaterial({color:0x1e9b59,metalness:.38,roughness:.27,clearcoat:.75,clearcoatRoughness:.2});
       const dark=new T.MeshStandardMaterial({color:0x0b1810,metalness:.25,roughness:.38});
       const lime=new T.MeshStandardMaterial({color:0xcfe68e,metalness:.25,roughness:.35});
@@ -91,7 +100,7 @@ export function StudioDisplay(){
       const glowTexture=new T.CanvasTexture(glowCanvas),glowMaterial=new T.MeshBasicMaterial({map:glowTexture,transparent:true,depthWrite:false});materials.add(glowMaterial);
       const glowGeometry=new T.PlaneGeometry(5.5,4);geometries.add(glowGeometry);const glow=new T.Mesh(glowGeometry,glowMaterial);glow.rotation.x=-Math.PI/2;glow.position.set(0,-1.71,0);scene.add(glow);
       const images=selection.map(p=>{const image=new Image();image.src=p.coverImage;image.onload=()=>{if(!disposed)restart()};return image});
-      let pointerX=0,pointerY=0,activeTime=0,lastTime=0,lastDraw=-1,lastIndex=-1,inView=true;
+      let pointerX=0,pointerY=0,activeTime=0,lastTime=0,lastDraw=-1,lastIndex=-1,drawn='',inView=true;
       const draw=(index,fade)=>{
         ctx.clearRect(0,0,1024,790);ctx.save();ctx.beginPath();ctx.roundRect(0,0,1024,790,58);ctx.clip();
         ctx.fillStyle='#09130e';ctx.fillRect(0,0,1024,790);
@@ -117,7 +126,7 @@ export function StudioDisplay(){
         machine.rotation.z=-.035;machine.position.y=still?0:Math.sin(activeTime*.00065)*.04;
         const index=still?lastIndex<0?0:lastIndex:Math.floor(activeTime/6000)%selection.length;
         const fade=still?0:Math.max(0,(activeTime%6000-5400)/600);
-        if(time-lastDraw>80||still){draw(index,fade);lastDraw=time}
+        const key=index+':'+fade.toFixed(2)+':'+images.filter(im=>im.complete).length;if(key!==drawn&&(time-lastDraw>80||still)){draw(index,fade);drawn=key;lastDraw=time}
         if(index!==lastIndex){setProjectIndex(index);lastIndex=index}
         renderer.render(scene,camera);
         if(inView&&!document.hidden&&!still)frame=requestAnimationFrame(animate);else frame=0;
@@ -131,11 +140,11 @@ export function StudioDisplay(){
       const onPause=()=>restart();host.addEventListener('cucu-display-state',onPause);
       cleanup=()=>{cancelAnimationFrame(frame);observer.disconnect();viewport.disconnect();host.removeEventListener('pointermove',move);host.removeEventListener('pointerleave',leave);host.removeEventListener('cucu-display-state',onPause);document.removeEventListener('visibilitychange',visibility);motion.removeEventListener('change',restart);renderer.domElement.removeEventListener('webglcontextlost',contextLost);images.forEach(im=>im.onload=null);geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());screenTexture.dispose();labelTexture.dispose();glowTexture.dispose();environment.dispose();renderer.dispose();renderer.domElement.remove()};
     }).catch(()=>{});
-    return()=>{disposed=true;cancelAnimationFrame(frame);cleanup()};
+    return()=>{disposed=true;EVENTS.forEach(e=>window.removeEventListener(e,start));cancelAnimationFrame(frame);cleanup()};
   },[]);
   useEffect(()=>{mount.current?.dispatchEvent(new Event('cucu-display-state'))},[paused]);
   return <div className={'studio-display'+(ready?' display-ready':'')}>
-    <div className="display-fallback"><img src={selection[0].coverImage} alt="" width="1200" height="800"/></div>
+    <div className="display-fallback"><img src="/media/tv-poster.webp" srcSet="/media/tv-poster-728.webp 728w, /media/tv-poster.webp 1456w" sizes="(max-width: 767px) 460px, 860px" alt="" width="1456" height="1200" fetchPriority="high" decoding="async"/></div>
     <div className="display-canvas" ref={mount} aria-hidden="true"/>
     <div className="display-controls"><Link to={currentProject.to} aria-label={currentProject.label+': '+currentProject.title}>{currentProject.title}<span>{currentProject.label}</span></Link>{ready&&<button onClick={()=>setPaused(!paused)} aria-label={paused?'Play animation':'Pause animation'} aria-pressed={paused}>{paused?'Play':'Pause'}</button>}</div>
   </div>;

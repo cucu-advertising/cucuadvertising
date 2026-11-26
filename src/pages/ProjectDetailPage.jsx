@@ -4,6 +4,8 @@ import { SiteFooter } from "../components/SiteFooter";
 import { CaseStudy, NextProject } from "./CaseStudy";
 import { HarrysCaseStudy } from "./HarrysCaseStudy";
 import { optimizedSrc } from "../utils/optimizedImage";
+import { projectPath } from "../utils/projectSlug";
+import useSeo from "../hooks/useSeo";
 
 export const ProjectDetailPage = ({ project: rawProject }) => {
   // Same project, but pointing at right-sized image copies: 2000px for the
@@ -14,6 +16,14 @@ export const ProjectDetailPage = ({ project: rawProject }) => {
     gallery: rawProject.gallery?.map((g) => optimizedSrc(g, 1200)),
   };
   const isAdvanced = project.goalObj !== undefined;
+
+  // The long-form layout below sets its own title, description and address for
+  // search engines; the other layouts do this themselves.
+  useSeo(isAdvanced ? {
+    title: `${rawProject.title} | Work by CUCU Advertising`,
+    description: (rawProject.about || "").slice(0, 155),
+    path: projectPath(rawProject),
+  } : {});
 
   // A project with its own page design (see `layout` in projects.js).
   if (rawProject.layout === "harrys") {
@@ -82,7 +92,6 @@ export const ProjectDetailPage = ({ project: rawProject }) => {
             <section className="px-6 md:px-12 mb-24">
               <div className="bg-[#edf2e9] rounded-[2.25rem] p-8 md:p-16 grid md:grid-cols-[1.5fr_1fr] gap-10 items-center">
                 <div>
-                  <span className="text-sm text-neutral-600 block mb-6"><span className="mr-3 text-neutral-400">01</span>Logo design</span>
                   {project.identity && <p className="text-xl md:text-3xl font-medium tracking-tight leading-snug text-[#151715]">{project.identity}</p>}
                 </div>
                 <div className="bg-white rounded-3xl p-10 grid justify-items-center gap-5" style={rawProject.logo.bg ? { background: rawProject.logo.bg } : undefined}>
