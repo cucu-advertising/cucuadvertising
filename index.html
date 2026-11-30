@@ -1,6 +1,34 @@
 <!doctype html>
 <html lang="en" class="intro-revealed">
   <head>
+    <!-- Google tag (Google Analytics, via container GTM-5QCG3MFG). One tag per
+         page: this file is the only page the site has, so every address is
+         covered, and page changes inside the site are recorded by the tag.
+         The tag's script is large, so it is fetched once the page has finished
+         loading rather than competing with it; anything sent to dataLayer
+         before then is queued and delivered when it arrives. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      (function () {
+        var started = false;
+        function load() {
+          if (started) return;
+          started = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5QCG3MFG';
+          document.head.appendChild(s);
+        }
+        function later() {
+          if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2000 });
+          else setTimeout(load, 1);
+        }
+        if (document.readyState === 'complete') later();
+        else window.addEventListener('load', later, { once: true });
+      })();
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/media/cucu-logo.webp" />
     <meta name="theme-color" content="#096037" />
