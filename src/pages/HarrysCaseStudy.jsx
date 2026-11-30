@@ -4,6 +4,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { Lines, Reveal, Roll, ScrubText } from "../motion/primitives";
 import { projectPath } from "../utils/projectSlug";
 import useSeo from "../hooks/useSeo";
+import { projectKeywords } from "../constants/seo";
 import { Arrow, NextProject } from "./CaseStudy";
 import wordmarkChalk from "../assets/harrys/wordmark-chalk.webp";
 import wordmarkInk from "../assets/harrys/wordmark-ink.webp";
@@ -111,6 +112,7 @@ export const HarrysCaseStudy = ({ project }) => {
     title: "Harry’s New York — Brand Identity | Work by CUCU Advertising",
     description:
       "Harry’s New York: a brand identity concept by CUCU Advertising. A script signature, an Ink Blue, Chalk and Stone palette, and Libre Franklin typography.",
+    keywords: projectKeywords(project),
     path: projectPath(project),
   });
 
@@ -130,7 +132,7 @@ export const HarrysCaseStudy = ({ project }) => {
         <section className="pg-hero cs-hero hy-hero" aria-label="Harry’s New York">
           <div className="pg-hero-top">
             <Reveal as="span" className="eyebrow" after="intro" delay={80}>
-              <Link to="/work" className="cs-back"><Arrow className="is-back" /><Roll>All projects</Roll></Link>
+              <Link to="/portfolio" className="cs-back"><Arrow className="is-back" /><Roll>All projects</Roll></Link>
             </Reveal>
             <Reveal as="span" className="eyebrow pg-hero-place" after="intro" delay={140}>Case study</Reveal>
           </div>

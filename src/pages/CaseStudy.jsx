@@ -8,6 +8,7 @@ import { orderedProjects } from "../constants/projects";
 import { optimizedSrc, projectThumb } from "../utils/optimizedImage";
 import { projectPath } from "../utils/projectSlug";
 import useSeo from "../hooks/useSeo";
+import { projectDescription, projectKeywords } from "../constants/seo";
 import "../components/website/website-home.css";
 import "./inner-pages.css";
 import "./portfolio.css";
@@ -335,7 +336,7 @@ export const NextProject = ({ project }) => {
         </Reveal>
       </Link>
       <Reveal className="cs-next-all">
-        <Link to="/work" className="text-link"><Roll>All projects</Roll></Link>
+        <Link to="/portfolio" className="text-link"><Roll>All projects</Roll></Link>
       </Reveal>
     </section>
   );
@@ -351,7 +352,8 @@ export const CaseStudy = ({ project }) => {
 
   useSeo({
     title: `${title} | Work by CUCU Advertising`,
-    description: about ? about.slice(0, 155) : `${title}, a project by CUCU Advertising.`,
+    description: projectDescription(project),
+    keywords: projectKeywords(project),
     path: projectPath(project),
   });
 
@@ -390,7 +392,7 @@ export const CaseStudy = ({ project }) => {
         <section className={"pg-hero cs-hero" + (title.length > 12 ? " is-long" : "")} aria-label={title}>
           <div className="pg-hero-top">
             <Reveal as="span" className="eyebrow" after="intro" delay={80}>
-              <Link to="/work" className="cs-back"><Arrow className="is-back" /><Roll>All projects</Roll></Link>
+              <Link to="/portfolio" className="cs-back"><Arrow className="is-back" /><Roll>All projects</Roll></Link>
             </Reveal>
             <Reveal as="span" className="eyebrow pg-hero-place" after="intro" delay={140}>Case study</Reveal>
           </div>

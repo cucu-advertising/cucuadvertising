@@ -8,6 +8,7 @@ import { Arrow } from "../components/careers/JobBoard";
 import { ApplicationForm } from "../components/careers/ApplicationForm";
 import { GENERAL_SLUG, findJob, jobMeta } from "../constants/jobs";
 import useSeo from "../hooks/useSeo";
+import { jobKeywords } from "../constants/seo";
 import "../components/website/website-home.css";
 import "../components/careers/careers.css";
 
@@ -54,6 +55,7 @@ const GeneralApplication = () => {
   useSeo({
     title: "Introduce Yourself | Careers at CUCU Advertising",
     description: "Don’t see your role? Tell CUCU Advertising what you do and what you love creating, and send us your resume.",
+    keywords: jobKeywords("creative"),
     path: `/careers/${GENERAL_SLUG}`,
   });
 
@@ -85,6 +87,7 @@ const JobDetail = ({ job }) => {
   useSeo({
     title: `${job.title} | Careers at CUCU Advertising`,
     description: `${job.title} — ${jobMeta(job).join(", ")}. ${job.summary}`,
+    keywords: jobKeywords(job.title),
     path: `/careers/${job.slug}`,
     jsonLd: job.open ? jobPosting(job) : null,
   });

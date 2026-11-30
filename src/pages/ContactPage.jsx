@@ -4,6 +4,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { CurveRise, Lines, Magnetic, Reveal, Roll } from "../motion/primitives";
 import { finePointer, reducedMotion } from "../motion/core";
 import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import "../components/website/website-home.css";
 import "./inner-pages.css";
 import "./contact.css";
@@ -269,12 +270,7 @@ const EnquiryForm = () => {
 };
 
 export const ContactPage = () => {
-  useSeo({
-    title: "Contact CUCU Advertising | Start a Project",
-    description:
-      "Have a brand to build, an idea to explore, or something ambitious in mind? Tell CUCU Advertising about it, or write to coffee@cucuadvertising.com.",
-    path: "/contact",
-  });
+  useSeo(SEO.contact);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

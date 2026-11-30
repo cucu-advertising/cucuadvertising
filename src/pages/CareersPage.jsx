@@ -7,6 +7,7 @@ import { reducedMotion } from "../motion/core";
 import { Arrow, JobBoard } from "../components/careers/JobBoard";
 import { GENERAL_SLUG, jobs } from "../constants/jobs";
 import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import "../components/website/website-home.css";
 import "../components/careers/careers.css";
 
@@ -36,12 +37,7 @@ export const CareersPage = () => {
   const { hash } = useLocation();
   const openCount = jobs.filter((job) => job.open).length;
 
-  useSeo({
-    title: "Careers at CUCU Advertising | Creative Jobs in Hyderabad",
-    description:
-      "Join CUCU Advertising, a branding, content, films and digital studio in Hyderabad. See open roles, how we hire and how to introduce yourself.",
-    path: "/careers",
-  });
+  useSeo(SEO.careers);
 
   // Arriving at /careers#jobs (for example from a job page) lands on the list.
   useEffect(() => {
@@ -122,7 +118,7 @@ export const CareersPage = () => {
             </Lines>
             <div className="cr-culture-bottom">
               <ScrubText text="Culture here isn’t a poster on the wall. It’s the work: what we choose to make, how carefully we make it, and how honestly we talk about what’s working." />
-              <Reveal><Link className="text-link" to="/work"><Roll>See all the work</Roll></Link></Reveal>
+              <Reveal><Link className="text-link" to="/portfolio"><Roll>See all the work</Roll></Link></Reveal>
             </div>
           </div>
         </section>

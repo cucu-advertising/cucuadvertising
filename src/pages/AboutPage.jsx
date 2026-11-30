@@ -10,16 +10,12 @@ import { ClientMarquee } from "../components/sections/Clients";
 import { CucuMark } from "../components/brand/CucuMark";
 import { Lines, Magnetic, Reveal, Roll, ScrubText } from "../motion/primitives";
 import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import "../components/website/website-home.css";
 import "./inner-pages.css";
 
 export const AboutPage = () => {
-  useSeo({
-    title: "About CUCU Advertising | Creative & Growth Studio in Hyderabad",
-    description:
-      "CUCU Advertising is a creative and growth studio from Hyderabad. Client to User, with Creative Understanding: the story behind the name and how we think.",
-    path: "/about",
-  });
+  useSeo(SEO.about);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -38,7 +34,7 @@ export const AboutPage = () => {
               <b>C</b>lient to <b>U</b>ser, with <b>C</b>reative <b>U</b>nderstanding.
             </Reveal>
             <Reveal className="pg-hero-actions" after="intro" delay={600}>
-              <Magnetic><Link to="/work" className="pill cinema-primary"><Roll>See Our Work</Roll></Link></Magnetic>
+              <Magnetic><Link to="/portfolio" className="pill cinema-primary"><Roll>See Our Work</Roll></Link></Magnetic>
               <Magnetic><Link to="/contact" className="pill"><Roll>Let’s Build</Roll></Link></Magnetic>
             </Reveal>
           </div>

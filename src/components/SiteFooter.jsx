@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const explore = [
   ["Home", "/"],
-  ["Work", "/work"],
+  ["Work", "/portfolio"],
   ["Services", "/services"],
   ["About", "/about"],
   ["Clients", "/clients"],

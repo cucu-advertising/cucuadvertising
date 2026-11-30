@@ -55,7 +55,7 @@ function ProjectRouteWrapper({ setPage, setSelectedProject, latestProjectRef }) 
   }, [project, setSelectedProject, latestProjectRef]);
 
   if (!project) {
-    return <Navigate to="/work" replace />;
+    return <Navigate to="/portfolio" replace />;
   }
   if (slug !== rawSlug) {
     return <Navigate to={`/project/${slug}`} replace />;
@@ -93,7 +93,7 @@ function AppContent() {
   // Map active location back to semantic 'page' strings for Navbar active triggers
   let page = "home";
   const path = location.pathname;
-  if (path.startsWith("/work")) page = "work";
+  if (path.startsWith("/portfolio")) page = "work";
   else if (path.startsWith("/showcase")) page = "showcase";
   else if (path.startsWith("/services")) page = "services";
   else if (path.startsWith("/about")) page = "about";
@@ -116,7 +116,7 @@ function AppContent() {
   // Intercept setPage navigation triggers cleanly
   const setPage = (targetPage) => {
     if (targetPage === "home") navigate("/");
-    else if (targetPage === "work") navigate("/work");
+    else if (targetPage === "work") navigate("/portfolio");
     else if (targetPage === "showcase") navigate("/showcase");
     else if (targetPage === "services") navigate("/services");
     else if (targetPage === "about") navigate("/about");
@@ -129,7 +129,7 @@ function AppContent() {
       if (proj) {
         navigate(`/project/${proj.slug || createSlug(proj.title)}`);
       } else {
-        navigate("/work");
+        navigate("/portfolio");
       }
     } else {
       navigate(`/${targetPage}`);
@@ -207,7 +207,7 @@ function AppContent() {
         <React.Suspense fallback={null}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage setPage={setPage} setSelectedProject={handleSetSelectedProject} />} />
-            <Route path="/work" element={<WorkPage setPage={setPage} setSelectedProject={handleSetSelectedProject} />} />
+            <Route path="/portfolio" element={<WorkPage setPage={setPage} setSelectedProject={handleSetSelectedProject} />} />
             <Route path="/showcase" element={<ShowcasePage key="showcase" setPage={setPage} />} />
             <Route path="/services" element={<ServicesPage key="services" setPage={setPage} />} />
             <Route path="/about" element={<AboutPage key="about" setPage={setPage} />} />
@@ -217,7 +217,8 @@ function AppContent() {
             <Route path="/careers" element={<CareersPage key="careers" setPage={setPage} />} />
             <Route path="/careers/:slug" element={<JobPage />} />
             <Route path="/project/:slug" element={<ProjectRouteWrapper setPage={setPage} setSelectedProject={handleSetSelectedProject} latestProjectRef={latestProjectRef} />} />
-            <Route path="/portfolio" element={<Navigate to="/work" replace />} />
+            {/* The portfolio used to live at /work: old links still arrive. */}
+            <Route path="/work" element={<Navigate to="/portfolio" replace />} />
             <Route path="/portfolio/:slug" element={<PortfolioAlias />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

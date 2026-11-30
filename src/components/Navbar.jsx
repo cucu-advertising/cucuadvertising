@@ -7,7 +7,7 @@ import "./navbar.css";
 const navigation = [
   ["Home", "/"],
   ["About", "/about"],
-  ["Portfolio", "/work"],
+  ["Portfolio", "/portfolio"],
   ["Services", "/services"],
   ["Careers", "/careers"],
 ];

@@ -53,15 +53,15 @@ export const WebsiteHome = () => {
         <section className="cucu-cinema" aria-label="CUCU Advertising">
           <div className="cinema-copy">
             <Lines as="h1" after="intro" delay={120}>
-              <span className="dim">People don’t</span>
-              <>buy what they</>
-              <em>don’t notice.</em>
+              <span className="dim">Best Digital</span>
+              <>Marketing Agency</>
+              <em>In Hyderabad</em>
             </Lines>
             <Reveal as="p" className="cinema-sub" after="intro" delay={520}>
               Branding, marketing, content, films and digital from a young team that tells you honestly what works.
             </Reveal>
             <Reveal className="actions" after="intro" delay={640}>
-              <Magnetic><Link to="/work" className="pill cinema-primary"><Roll>See Our Work</Roll></Link></Magnetic>
+              <Magnetic><Link to="/portfolio" className="pill cinema-primary"><Roll>See Our Work</Roll></Link></Magnetic>
               <Magnetic><Link to="/contact" className="pill"><Roll>Let’s Build</Roll></Link></Magnetic>
             </Reveal>
           </div>

@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 
-const SITE = "https://cucuadvertising.com";
+import { SITE } from "../constants/seo";
 
-/* Sets the page title, meta description, canonical link and (optionally)
-   structured data for the current page, and puts things back on leaving. */
-const useSeo = ({ title, description, path, jsonLd }) => {
+/* Sets the page title, meta description, meta keywords, canonical link and
+   (optionally) structured data for the current page, and puts things back on
+   leaving. The text for the main pages lives in src/constants/seo.js. */
+const useSeo = ({ title, description, keywords, path, jsonLd }) => {
   const data = jsonLd ? JSON.stringify(jsonLd) : "";
 
   useEffect(() => {
@@ -31,6 +32,9 @@ const useSeo = ({ title, description, path, jsonLd }) => {
     if (description) {
       setTag('meta[name="description"]', () => Object.assign(document.createElement("meta"), { name: "description" }), "content", description);
     }
+    if (keywords) {
+      setTag('meta[name="keywords"]', () => Object.assign(document.createElement("meta"), { name: "keywords" }), "content", keywords);
+    }
     if (path) {
       setTag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href", SITE + path);
     }
@@ -47,7 +51,7 @@ const useSeo = ({ title, description, path, jsonLd }) => {
       added.forEach((el) => el.remove());
       restore.forEach((fn) => fn());
     };
-  }, [title, description, path, data]);
+  }, [title, description, keywords, path, data]);
 };
 
 export default useSeo;

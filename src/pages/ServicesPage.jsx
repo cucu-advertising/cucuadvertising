@@ -6,6 +6,7 @@ import { CurveRise, Lines, Magnetic, Reveal, Roll } from "../motion/primitives";
 import { reducedMotion } from "../motion/core";
 import { services } from "../constants/services";
 import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import "../components/website/website-home.css";
 import "./inner-pages.css";
 
@@ -50,12 +51,7 @@ const Service = ({ service, index }) => (
 );
 
 export const ServicesPage = () => {
-  useSeo({
-    title: "Services | CUCU Advertising — Social, Performance, SEO, Content, Films, Web",
-    description:
-      "What CUCU Advertising does: social media marketing, performance marketing, SEO, content creation, ad films and web experiences, from a creative studio in Hyderabad.",
-    path: "/services",
-  });
+  useSeo(SEO.services);
 
   const half = Math.ceil(services.length / 2);
 

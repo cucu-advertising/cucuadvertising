@@ -9,7 +9,7 @@ import projects from './projects.json';
 const fromProject=slug=>{const p=projects.find(x=>x.slug===slug);return {title:p.title,category:p.category,coverImage:p.coverImage,to:'/project/'+p.slug,label:'View project'}};
 const selection=[
   fromProject('ark-group'),
-  {title:'Oryza Farmlands',category:'Social Media & Performance',coverImage:'/optimized/w1200/Clientwork/social/oryza.webp',to:'/work',label:'View portfolio'},
+  {title:'Oryza Farmlands',category:'Social Media & Performance',coverImage:'/optimized/w1200/Clientwork/social/oryza.webp',to:'/portfolio',label:'View portfolio'},
   fromProject('one-ent'),
   fromProject('subishi'),
 ];

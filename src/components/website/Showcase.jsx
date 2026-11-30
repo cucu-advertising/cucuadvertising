@@ -184,7 +184,7 @@ export const Showcase = () => {
             <span className="sc-outro-mark" aria-hidden="true"><CucuMark /></span>
             <div>
               <p>There’s more where that came from.</p>
-              <Link className="sc-all" to="/work">
+              <Link className="sc-all" to="/portfolio">
                 <Roll>Explore all projects</Roll>
                 <Arrow />
               </Link>

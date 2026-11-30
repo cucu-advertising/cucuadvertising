@@ -9,6 +9,7 @@ import { allProjects, orderedProjects as ordered, inCategory } from "../constant
 import { optimizedSrc, projectThumb } from "../utils/optimizedImage";
 import { projectPath } from "../utils/projectSlug";
 import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import { Arrow } from "./CaseStudy";
 import "../components/website/website-home.css";
 import "./inner-pages.css";
@@ -88,12 +89,7 @@ export const WorkPage = () => {
   const [filter, setFilter] = useState("All");
   const shown = filter === "All" ? ordered : ordered.filter((p) => inCategory(p, filter));
 
-  useSeo({
-    title: "Portfolio | CUCU Advertising — Branding, Films, Content and Digital Work",
-    description:
-      "Selected work by CUCU Advertising: brand identities, packaging, films, content and web experiences for brands in Hyderabad and beyond.",
-    path: "/work",
-  });
+  useSeo(SEO.portfolio);
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

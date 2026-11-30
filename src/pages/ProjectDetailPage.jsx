@@ -6,6 +6,7 @@ import { HarrysCaseStudy } from "./HarrysCaseStudy";
 import { optimizedSrc } from "../utils/optimizedImage";
 import { projectPath } from "../utils/projectSlug";
 import useSeo from "../hooks/useSeo";
+import { projectDescription, projectKeywords } from "../constants/seo";
 
 export const ProjectDetailPage = ({ project: rawProject }) => {
   // Same project, but pointing at right-sized image copies: 2000px for the
@@ -21,7 +22,8 @@ export const ProjectDetailPage = ({ project: rawProject }) => {
   // search engines; the other layouts do this themselves.
   useSeo(isAdvanced ? {
     title: `${rawProject.title} | Work by CUCU Advertising`,
-    description: (rawProject.about || "").slice(0, 155),
+    description: projectDescription(rawProject),
+    keywords: projectKeywords(rawProject),
     path: projectPath(rawProject),
   } : {});
 

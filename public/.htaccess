@@ -1,8 +1,11 @@
 # Single-page app: send every URL that isn't a real file to index.html,
-# so links like /about or /work open directly instead of returning a 404.
+# so links like /about or /portfolio open directly instead of returning a 404.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # The portfolio moved from /work to /portfolio: tell browsers and search
+  # engines permanently, so old links and search results carry over.
+  RewriteRule ^work/?$ /portfolio [R=301,L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
