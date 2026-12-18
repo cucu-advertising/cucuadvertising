@@ -3,6 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation, useParams, Navigate } from "react-router-dom";
 // Components
 import { Navbar } from "./components/Navbar";
+import { LeadPopupGate } from "./components/LeadPopupGate";
 import { onIntroDone } from "./motion/core";
 import { ComingSoon } from "./components/UIComponents";
 import gsap from "gsap";
@@ -213,6 +214,7 @@ function AppContent() {
   return (
     <div className="font-sans bg-[#050505] min-h-screen text-[#F0F0F0] selection:bg-[#8CF2C6] selection:text-[#050505] overflow-x-clip">
       <Navbar />
+      <LeadPopupGate />
 
       <div id="main">
       <AnimatePresence mode="wait" onExitComplete={scrollToTop}>

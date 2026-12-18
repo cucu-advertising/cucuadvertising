@@ -243,6 +243,13 @@ $service = oneLine((string) ($in['service'] ?? ''), 60);
 $budget  = oneLine((string) ($in['budget'] ?? ''), 60);
 $message = clean((string) ($in['message'] ?? ''), 4000);
 $trap    = (string) ($in['website'] ?? '');
+// Which form it came from, in words: the Contact page, or the pop-up and the
+// page it opened on. Only known values and plain site paths are accepted.
+$page    = oneLine((string) ($in['page'] ?? ''), 120);
+if (!preg_match('~^/[A-Za-z0-9/_-]*$~', $page)) $page = '';
+$formName = ($in['source'] ?? '') === 'popup'
+    ? 'Pop-up form' . ($page !== '' ? ' (on ' . $page . ')' : '')
+    : 'Contact page';
 $elapsed = (int) ($in['elapsed'] ?? 0);
 
 // Spam: a hidden field people never see, and forms "filled in" within two seconds.
@@ -317,6 +324,7 @@ $rows = [
     'Company' => $company,
     'Service' => $service,
     'Budget'  => $budget !== '' ? $budget : 'Not provided',
+    'Form'    => $formName,
 ];
 $when = gmdate('j M Y, H:i') . ' UTC';
 
@@ -324,7 +332,7 @@ $text = "New enquiry from the CUCU Advertising website\n\n";
 foreach ($rows as $label => $value) {
     $text .= str_pad($label . ':', 10) . $value . "\n";
 }
-$text .= "\nProject\n-------\n" . $message . "\n\n--\nReply to this email to answer {$name} directly.\nSent {$when} from cucuadvertising.com/contact\n";
+$text .= "\nProject\n-------\n" . $message . "\n\n--\nReply to this email to answer {$name} directly.\nSent {$when} from cucuadvertising.com ({$formName})\n";
 
 $html  = '<!doctype html><html><body style="margin:0;padding:24px;background:#f3f5f1;font-family:Arial,Helvetica,sans-serif;color:#151715;">';
 $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;">';
@@ -341,7 +349,7 @@ foreach ($rows as $label => $value) {
 $html .= '</table></td></tr>';
 $html .= '<tr><td style="padding:24px 30px 6px;font-size:13px;color:#626762;">About the project</td></tr>';
 $html .= '<tr><td style="padding:0 30px 28px;font-size:16px;line-height:1.6;">' . nl2br($e($message)) . '</td></tr>';
-$html .= '<tr><td style="padding:18px 30px;background:#edf2e9;font-size:13px;color:#44523c;">Reply to this email to answer ' . $e($name) . ' directly. Sent ' . $when . ' from cucuadvertising.com/contact</td></tr>';
+$html .= '<tr><td style="padding:18px 30px;background:#edf2e9;font-size:13px;color:#44523c;">Reply to this email to answer ' . $e($name) . ' directly. Sent ' . $when . ' from cucuadvertising.com (' . $e($formName) . ')</td></tr>';
 $html .= '</table></body></html>';
 
 $boundary = 'cucu-' . bin2hex(random_bytes(12));
@@ -482,7 +490,7 @@ $saved = $sheetReady && saveToSheet($sheetUrl, $sheetSecret, [
     'budget'  => $budget,
     'message' => $message,
     'emailed' => $emailed ? 'Yes' : 'No',
-    'source'  => 'cucuadvertising.com/contact',
+    'source'  => 'cucuadvertising.com: ' . $formName,
 ]);
 
 // Every lead is also kept in the private file on the server. The mobile number
@@ -498,6 +506,7 @@ $filed = saveLead([
     'Message'         => $message,
     'Emailed to team' => $emailed ? 'Yes' : 'No',
     'Consent'         => 'Yes',
+    'Form'            => $formName,   // added last, so older files keep their columns
 ]);
 
 // The visitor is told it worked only when the team really has the lead: in
