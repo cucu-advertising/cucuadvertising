@@ -10,6 +10,8 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { allProjects } from "./constants/projects";
+import useSeo from "./hooks/useSeo";
+import { SEO } from "./constants/seo";
 
 // Register GSAP Plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +28,9 @@ const AboutPage = React.lazy(() => import("./pages/AboutPage").then(m => ({ defa
 const ContactPage = React.lazy(() => import("./pages/ContactPage").then(m => ({ default: m.ContactPage })));
 const CareersPage = React.lazy(() => import("./pages/CareersPage").then(m => ({ default: m.CareersPage })));
 const JobPage = React.lazy(() => import("./pages/JobPage").then(m => ({ default: m.JobPage })));
+const ThankYouPage = React.lazy(() => import("./pages/ThankYouPage").then(m => ({ default: m.ThankYouPage })));
+const BlogsPage = React.lazy(() => import("./pages/BlogsPage").then(m => ({ default: m.BlogsPage })));
+const BlogPostPage = React.lazy(() => import("./pages/BlogPostPage").then(m => ({ default: m.BlogPostPage })));
 const ProjectDetailPage = React.lazy(() => import("./pages/ProjectDetailPage").then(m => ({ default: m.ProjectDetailPage })));
 
 const createSlug = (title) => {
@@ -71,6 +76,12 @@ function ProjectRouteWrapper({ setPage, setSelectedProject, latestProjectRef }) 
   );
 }
 
+// /team is a placeholder for now, with its own title and canonical address.
+function TeamPage({ onBack }) {
+  useSeo(SEO.team);
+  return <ComingSoon title="Our Team" onBack={onBack} />;
+}
+
 function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -101,6 +112,7 @@ function AppContent() {
   else if (path.startsWith("/contact")) page = "contact";
   else if (path.startsWith("/careers")) page = "careers";
   else if (path.startsWith("/team")) page = "team";
+  else if (path.startsWith("/blogs")) page = "blogs";
   else if (path.startsWith("/project")) page = "project-detail";
 
   // Persistence Hook
@@ -213,9 +225,13 @@ function AppContent() {
             <Route path="/about" element={<AboutPage key="about" setPage={setPage} />} />
             <Route path="/clients" element={<ClientsPage key="clients" setPage={setPage} />} />
             <Route path="/contact" element={<ContactPage key="contact" setPage={setPage} />} />
-            <Route path="/team" element={<ComingSoon key="team" title="Our Team" onBack={() => setPage("home")} />} />
+            <Route path="/contact/thankyou" element={<ThankYouPage />} />
+            <Route path="/team" element={<TeamPage key="team" onBack={() => setPage("home")} />} />
             <Route path="/careers" element={<CareersPage key="careers" setPage={setPage} />} />
             <Route path="/careers/:slug" element={<JobPage />} />
+            <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blogs/:slug" element={<BlogPostPage />} />
+            <Route path="/blog" element={<Navigate to="/blogs" replace />} />
             <Route path="/project/:slug" element={<ProjectRouteWrapper setPage={setPage} setSelectedProject={handleSetSelectedProject} latestProjectRef={latestProjectRef} />} />
             {/* The portfolio used to live at /work: old links still arrive. */}
             <Route path="/work" element={<Navigate to="/portfolio" replace />} />

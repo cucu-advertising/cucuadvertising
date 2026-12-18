@@ -62,7 +62,7 @@ export const WebsiteHome = () => {
             </Reveal>
             <Reveal className="actions" after="intro" delay={640}>
               <Magnetic><Link to="/portfolio" className="pill cinema-primary"><Roll>See Our Work</Roll></Link></Magnetic>
-              <Magnetic><Link to="/contact" className="pill"><Roll>Let’s Build</Roll></Link></Magnetic>
+              <Magnetic><Link to="/contact" className="pill"><Roll>Let’s Connect</Roll></Link></Magnetic>
             </Reveal>
           </div>
           <StudioDisplay />

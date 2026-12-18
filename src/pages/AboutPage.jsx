@@ -35,7 +35,7 @@ export const AboutPage = () => {
             </Reveal>
             <Reveal className="pg-hero-actions" after="intro" delay={600}>
               <Magnetic><Link to="/portfolio" className="pill cinema-primary"><Roll>See Our Work</Roll></Link></Magnetic>
-              <Magnetic><Link to="/contact" className="pill"><Roll>Let’s Build</Roll></Link></Magnetic>
+              <Magnetic><Link to="/contact" className="pill"><Roll>Let’s Connect</Roll></Link></Magnetic>
             </Reveal>
           </div>
           <span className="pg-hero-mark" aria-hidden="true"><CucuMark /></span>

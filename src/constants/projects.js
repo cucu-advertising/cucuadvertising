@@ -16,6 +16,7 @@ import presentSiirii from "../assets/project-logos/siirii-presentation.webp";
 import presentBSquare from "../assets/project-logos/b-square-presentation.webp";
 import logoSubishi from "../assets/project-logos/subishi.webp";
 import harrysWordmarkChalk from "../assets/harrys/wordmark-chalk.webp";
+import logoSquarefoot from "../assets/project-logos/squarefoot-realty.webp";
 import photoFood from "../assets/showcase/photo-food-gncaterers.webp";
 import photoResortNature from "../assets/showcase/photo-resort-nature.webp";
 import thumbFood from "../assets/showcase/thumbs/photo-food-gncaterers-800.webp";
@@ -639,6 +640,52 @@ export const allProjects = [
     about: "Harry’s New York is a brand identity concept by CUCU Advertising: an expressive script signature, a restrained palette of Ink Blue, Chalk and Stone, and Libre Franklin as the supporting typeface.",
     scope: ["Brand Identity", "Logo Design", "Colour & Typography", "Brand Guidelines"],
   },
+  // From the Squarefoot Realty corporate identity book (May 2024): the concept,
+  // tagline, colours and typeface are as written there; the mockups are its pages.
+  {
+    title: "Squarefoot Realty",
+    logo: { src: logoSquarefoot },
+    category: "Brand Identity & Communication",
+    industry: "Real Estate",
+    img: "/Clientwork/squarefoot/squarefoot-cover.webp",
+    about: "Squarefoot Realty builds living environments. We created its corporate identity: a mark that brings a square and a sun together in red and yellow, the tagline Everything and Beyond, a signature palette and the Gotham type family, carried across stationery, signage and brand touchpoints.",
+    scope: ["Corporate Identity", "Logo Design", "Brand Tagline", "Colour & Typography", "Brand Applications"],
+    identity: "The logo harmonises the bold hues of red and yellow within the framework of the square and the sun. The square symbolises stability, a solid foundation for the brand; the sun brings energy, creativity and endless possibilities. Together they capture a vibrant vision, where passion meets optimism and every sunrise heralds a new opportunity for growth.",
+    statement: { lead: "Everything", accent: "and Beyond." },
+    solution: "The tagline embodies the promoters' vision in building living environments. The square in the logo holds everything within its defined boundaries, while the vision of living spaces reaches beyond them, into the expanse of the sky and the lush green landscape. Together they stand for holistic living environments, where every possibility is within reach.",
+    approach: {
+      title: "Two shapes, two colours, one vision.",
+      steps: [
+        { title: "The square", desc: "Stability: a solid foundation for the brand, holding everything within its boundaries." },
+        { title: "The sun", desc: "Energy, creativity and endless possibilities, reaching beyond the square." },
+        { title: "Red", desc: "Passion, strength and vitality." },
+        { title: "Yellow", desc: "Warmth, optimism and joy." },
+      ],
+    },
+    results: [
+      { val: "5", label: "Logo Versions" },
+      { val: "3", label: "Signature Colours" },
+      { val: "8", label: "Gotham Weights" },
+    ],
+    palette: [
+      { name: "Light Red", hex: "#ea556f" },
+      { name: "Brick Red", hex: "#a2412f" },
+      { name: "Yellow", hex: "#fecc00" },
+    ],
+    typeface: { name: "Gotham", note: "Brand typeface · Thin to Ultra" },
+    gallery: [
+      "/Clientwork/squarefoot/storefront.webp",
+      "/Clientwork/squarefoot/coffee-cup.webp",
+      "/Clientwork/squarefoot/business-card.webp",
+      "/Clientwork/squarefoot/reception-wall.webp",
+      "/Clientwork/squarefoot/framed-sign.webp",
+      "/Clientwork/squarefoot/hanging-sign.webp",
+      "/Clientwork/squarefoot/leather-emboss.webp",
+      "/Clientwork/squarefoot/book-cover.webp",
+      "/Clientwork/squarefoot/tagline-skyline.webp",
+      "/Clientwork/squarefoot/tagline-building.webp",
+    ],
+  },
 ];
 
 /* The order projects appear in: on the Portfolio page (every filter) and in the
@@ -647,7 +694,7 @@ export const allProjects = [
    Projects named in PRIORITY come first, in exactly this order. Everything else
    follows in the order it is written above, and those named in LAST close the list.
    To move a project, move its name here. Nothing is sorted by name or date. */
-const PRIORITY = ["ARK Group", "Harry’s New York", "Varun Engineers", "Naibu", "Subishi", "One ENT"];
+const PRIORITY = ["ARK Group", "Harry’s New York", "Squarefoot Realty", "Varun Engineers", "Naibu", "Subishi", "One ENT"];
 const LAST = ["Fruit Bandi"];
 const byTitle = (t) => allProjects.find((p) => p.title === t);
 

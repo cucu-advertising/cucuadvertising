@@ -7,6 +7,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { SiteFooter } from "../components/SiteFooter";
+import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import { optimizedSrc } from "../utils/optimizedImage";
 import DesignStudioSection from "../components/DesignStudioSection";
 
@@ -194,6 +196,7 @@ const clientWork = [
 ];
 
 export const ClientsPage = ({ setPage }) => {
+  useSeo(SEO.clients);
   const x = useMotionValue(0);
   const containerRef = useRef(null);
   const contentRef = useRef(null);

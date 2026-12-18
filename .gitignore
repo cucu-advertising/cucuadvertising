@@ -26,3 +26,5 @@ dist-ssr
 # Server-only mail settings for the enquiry form
 public/api/enquiry-config.php
 public/api/_store/
+# Server-only Google Sheet settings (holds the Sheet secret)
+public/api/sheet-config.php

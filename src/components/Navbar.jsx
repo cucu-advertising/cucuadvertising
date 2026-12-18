@@ -9,7 +9,6 @@ const navigation = [
   ["About", "/about"],
   ["Portfolio", "/portfolio"],
   ["Services", "/services"],
-  ["Careers", "/careers"],
 ];
 
 const isCurrent = (pathname, url) =>
@@ -97,7 +96,7 @@ export const Navbar = () => {
               {name}
             </Link>
           ))}
-          <Link to="/contact" className="mobile-meet" style={{ "--i": navigation.length }}>Let’s Build</Link>
+          <Link to="/contact" className="mobile-meet" style={{ "--i": navigation.length }}>Let’s Connect</Link>
         </nav>
         <div className="fauna-nav-right">
           <button
@@ -110,7 +109,7 @@ export const Navbar = () => {
             <span>{open ? "Close" : "Menu"}</span>
             <i aria-hidden="true" />
           </button>
-          <Link className="fauna-contact" to="/contact">Let’s Build</Link>
+          <Link className="fauna-contact" to="/contact">Let’s Connect</Link>
         </div>
       </header>
     </div>

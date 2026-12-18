@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteFooter } from "../components/SiteFooter";
+import useSeo from "../hooks/useSeo";
+import { SEO } from "../constants/seo";
 import { showcaseSections as sections } from "../constants/showcaseSections";
 
 const SectionNav = ({ active, onSelect }) => (
@@ -22,6 +24,7 @@ const SectionNav = ({ active, onSelect }) => (
 );
 
 export const ShowcasePage = ({ setPage }) => {
+  useSeo(SEO.showcase);
   const [active, setActive] = useState(sections[0].id);
   const activeSection = sections.find((s) => s.id === active);
 

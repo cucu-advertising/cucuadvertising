@@ -40,6 +40,17 @@
 .ct .ct-area label { display: block; }
 .ct .ct-area textarea { display: block; margin-top: clamp(10px, 1vw, 16px); min-height: 4.6em; resize: vertical; font-size: clamp(20px, 2vw, 32px); font-weight: 500; line-height: 1.4; letter-spacing: -.035em; }
 
+/* Consent: a round-cornered tick box in the form's own colours. */
+.ct .ct-consent { display: grid; }
+.ct .ct-consent label { position: relative; display: flex; align-items: flex-start; gap: 14px; max-width: 44em; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; color: var(--ink); cursor: pointer; }
+.ct .ct-consent input { position: absolute; top: 0; left: 0; width: 26px; height: 26px; margin: 0; opacity: 0; cursor: pointer; }
+.ct .ct-tick { display: inline-grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; margin-top: -1px; border: 2px solid var(--line); border-radius: 8px; color: transparent; transition: background var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out); }
+.ct .ct-tick svg { width: 13px; height: 11px; }
+.ct .ct-consent label:hover .ct-tick { border-color: var(--ink); }
+.ct .ct-consent input:checked + .ct-tick { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+.ct .ct-consent input:focus-visible + .ct-tick { outline: 3px solid var(--green); outline-offset: 3px; }
+.ct .ct-consent.has-error .ct-tick { border-color: #e0a79b; }
+
 .ct .ct-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .ct .ct-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 28px; margin-top: 8px; }
@@ -59,12 +70,40 @@
 @keyframes ct-rise { from { opacity: 0; transform: translateY(24px); } }
 .ct .ct-done-tick { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #10230f; color: var(--lime); }
 .ct .ct-done-tick svg { width: 28px; height: 28px; }
-.ct .ct-done h2 { font-size: clamp(36px, 5vw, 86px); line-height: 1.05; letter-spacing: -.062em; }
+/* /contact/thankyou — the confirmation on a page of its own. */
+.ct .ct-thanks { padding: clamp(30px, 4vw, 60px) 18px clamp(100px, 10vw, 160px); }
+.ct .ct-thanks .ct-done { min-height: min(620px, calc(100svh - 190px)); align-content: center; padding-left: 5%; padding-right: 5%; }
+.ct .ct-thanks-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: 10px; }
+.ct .ct-thanks .pill.dark:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.ct .ct-thanks-more { margin: 40px 4.5% 0; font-size: 17px; color: var(--muted); }
+.ct .ct-thanks-more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ct .ct-thanks-more a:hover { color: #167745; }
+.ct .ct-done h1, .ct .ct-done h2 { font-size: clamp(36px, 5vw, 86px); line-height: 1.05; letter-spacing: -.062em; }
 .ct .ct-done p { max-width: 560px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; }
 .ct .ct-done strong { font-weight: 500; overflow-wrap: anywhere; }
 .ct .ct-done .text-link { background: none; border-width: 0 0 1px; border-style: solid; border-color: #10230f; padding: 0 0 7px; color: inherit; }
 
 /* Email — the black chapter */
+/* FAQs — between the form and the email chapter, laid out like the form. */
+.ct .ct-talk { padding-bottom: clamp(70px, 8vw, 130px); }
+.ct .ct-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); align-items: start; gap: 50px 7%; padding: clamp(70px, 8vw, 130px) 4.5% clamp(120px, 14vw, 230px); border-top: 1px solid var(--line); }
+.ct .ct-faq-head { position: sticky; top: 130px; }
+.ct .ct-faq h2 { font-size: clamp(34px, 3.6vw, 62px); line-height: 1.12; }
+.ct .ct-faq-item { border-bottom: 1px solid var(--line); }
+.ct .ct-faq-item:first-child { border-top: 1px solid var(--line); }
+.ct .ct-faq-item summary { display: grid; grid-template-columns: 44px minmax(0, 1fr) 28px; align-items: start; gap: 12px; padding: 26px 0; cursor: pointer; list-style: none; }
+.ct .ct-faq-item summary::-webkit-details-marker { display: none; }
+.ct .ct-faq-num { padding-top: .45em; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ct .ct-faq-q { margin: 0; font-size: clamp(19px, 1.6vw, 25px); font-weight: 500; line-height: 1.35; letter-spacing: -.035em; transition: color var(--t-fast); }
+.ct .ct-faq-item summary:hover .ct-faq-q { color: #167745; }
+.ct .ct-faq-icon { position: relative; width: 28px; height: 28px; margin-top: .15em; border: 1px solid var(--line); border-radius: 50%; transition: background var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out); }
+.ct .ct-faq-icon::before, .ct .ct-faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: var(--ink); transform: translate(-50%, -50%); transition: transform var(--t-base) var(--ease-out), background var(--t-base); }
+.ct .ct-faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.ct .ct-faq-item[open] .ct-faq-icon { background: var(--ink); border-color: var(--ink); }
+.ct .ct-faq-item[open] .ct-faq-icon::before, .ct .ct-faq-item[open] .ct-faq-icon::after { background: var(--lime); }
+.ct .ct-faq-item[open] .ct-faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.ct .ct-faq-a { max-width: 720px; margin: 0; padding: 0 40px 28px 56px; font-size: 17px; line-height: 1.7; color: #3a3f3a; }
+
 .ct .ct-mail { position: relative; z-index: 1; background: var(--ink); color: #fff; padding: 70px 4.5% 110px; }
 .ct .ct-mail .eyebrow { color: #c5cbc5; margin-bottom: clamp(30px, 4vw, 60px); }
 .ct .ct-email { display: inline-block; max-width: 100%; font-size: clamp(20px, 5.75vw, 112px); font-weight: 500; line-height: 1.1; letter-spacing: -.055em; white-space: nowrap; }
@@ -83,7 +122,8 @@
 .ct .ct-mail :is(a, a *, button, button *) { cursor: url("/cursors/hand-white.svg") 12 2, pointer; }
 
 @media (max-width: 1024px) {
-  .ct .ct-talk { grid-template-columns: 1fr; }
+  .ct .ct-talk, .ct .ct-faq { grid-template-columns: 1fr; }
+  .ct .ct-faq-head { position: static; }
   .ct .ct-talk-head { position: static; }
 }
 
@@ -91,7 +131,10 @@
   .ct .ct-hero { min-height: min(600px, calc(100svh - 116px)); }
   .ct .ct-hero-logo { margin-top: -4px; }
   .ct .ct-hero-logo img { height: 38px; }
-  .ct .ct-talk { padding: 60px 6% 110px; gap: 34px; }
+  .ct .ct-talk { padding: 60px 6% 60px; gap: 34px; }
+  .ct .ct-faq { padding: 56px 6% 110px; gap: 28px; }
+  .ct .ct-faq-item summary { grid-template-columns: 30px minmax(0, 1fr) 26px; gap: 10px; padding: 22px 0; }
+  .ct .ct-faq-a { padding: 0 0 24px 40px; font-size: 16px; }
   .ct .ct-talk h2 { font-size: 36px; }
   .ct .ct-line { font-size: clamp(22px, 6.2vw, 30px); line-height: 1.55; }
   .ct .ct-blank, .ct .ct-blank.is-wide { display: flex; width: 100%; margin: 4px 0 6px; }

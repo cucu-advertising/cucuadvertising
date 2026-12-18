@@ -25,4 +25,12 @@ return [
 
     // To use the server's built-in mail instead of SMTP, delete the four
     // smtp_ lines above. SMTP is the more reliable choice.
+
+    // Google Sheet for leads: every enquiry is also added as a row there.
+    // Both values come from the Sheet's Apps Script (see README.md):
+    //   sheet_url    - the web app address, ending in /exec
+    //   sheet_secret - the secret the script's setup step shows you
+    // Leave them empty to send enquiries by email only.
+    'sheet_url'    => '',
+    'sheet_secret' => '',
 ];

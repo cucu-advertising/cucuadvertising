@@ -36,7 +36,7 @@ const useSeo = ({ title, description, keywords, path, jsonLd }) => {
       setTag('meta[name="keywords"]', () => Object.assign(document.createElement("meta"), { name: "keywords" }), "content", keywords);
     }
     if (path) {
-      setTag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href", SITE + path);
+      setTag('link[rel="canonical"]', () => Object.assign(document.createElement("link"), { rel: "canonical" }), "href", path === "/" ? SITE : SITE + path);
     }
     if (data) {
       const script = document.createElement("script");

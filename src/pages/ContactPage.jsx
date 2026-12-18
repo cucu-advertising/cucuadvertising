@@ -1,10 +1,12 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { CurveRise, Lines, Magnetic, Reveal, Roll } from "../motion/primitives";
 import { finePointer, reducedMotion } from "../motion/core";
 import useSeo from "../hooks/useSeo";
 import { SEO } from "../constants/seo";
+import { CONTACT_FAQS, contactFaqSchema } from "../constants/contactFaqs";
 import "../components/website/website-home.css";
 import "./inner-pages.css";
 import "./contact.css";
@@ -25,8 +27,21 @@ const socials = [
   ["Facebook", "https://www.facebook.com/profile.php?id=61551579710039"],
 ];
 
-const EMPTY = { name: "", company: "", service: "", budget: "", email: "", message: "", website: "" };
+const EMPTY = { name: "", company: "", service: "", budget: "", email: "", phone: "", message: "", consent: false, website: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/* A mobile number, written the way it is stored: an Indian mobile (10 digits
+   starting 6–9, with or without +91 or 0) becomes +91XXXXXXXXXX; any other
+   country needs its + code (8–15 digits). Anything else is not a number we can
+   call back. The server checks it the same way. */
+const normalisePhone = (raw) => {
+  const t = String(raw || "").trim();
+  const d = t.replace(/\D/g, "");
+  if (!t.startsWith("+") && /^(?:91|0)?[6-9]\d{9}$/.test(d)) return "+91" + d.slice(-10);
+  if (t.startsWith("+91") && /^91[6-9]\d{9}$/.test(d)) return "+" + d;
+  if (t.startsWith("+") && !t.startsWith("+91") && d.length >= 8 && d.length <= 15) return "+" + d;
+  return null;
+};
 
 const validate = (v) => {
   const e = {};
@@ -35,7 +50,10 @@ const validate = (v) => {
   if (!v.service) e.service = "Please choose what you’d like to talk about.";
   if (!v.email.trim()) e.email = "Please add your email address.";
   else if (!EMAIL_RE.test(v.email.trim())) e.email = "That email address doesn’t look right.";
+  if (!v.phone.trim()) e.phone = "Please add your mobile number.";
+  else if (!normalisePhone(v.phone)) e.phone = "Please enter a valid mobile number.";
   if (v.message.trim().length < 10) e.message = "Please tell us a little about the project.";
+  if (!v.consent) e.consent = "Please tick the box so we can contact you.";
   return e;
 };
 
@@ -119,22 +137,17 @@ const EnquiryForm = () => {
   const id = useId();
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [state, setState] = useState("idle"); // idle | sending | sent | failed
+  const [state, setState] = useState("idle"); // idle | sending | failed
   const [problem, setProblem] = useState("");
-  const [sentTo, setSentTo] = useState({ name: "", email: "" });
   const startedAt = useRef(Date.now());
   const form = useRef(null);
-  const done = useRef(null);
+  const navigate = useNavigate();
 
   const set = (key) => (e) => {
-    const value = e.target.value;
+    const value = e.target.type === "checkbox" ? e.target.checked : e.target.value;
     setValues((v) => ({ ...v, [key]: value }));
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
   };
-
-  useEffect(() => {
-    if (state === "sent") done.current?.focus();
-  }, [state]);
 
   const send = async () => {
     if (state === "sending") return; // never two at once
@@ -156,6 +169,8 @@ const EnquiryForm = () => {
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
+          phone: normalisePhone(values.phone),
+          consent: values.consent,
           company: values.company.trim(),
           service: values.service,
           budget: values.budget.trim(),
@@ -167,12 +182,12 @@ const EnquiryForm = () => {
       let data = null;
       try { data = await response.json(); } catch { /* not JSON: treated as a failure below */ }
 
-      // Success is only ever shown when the server says the email was accepted.
+      // Success is only ever shown when the server says the team has the lead
+      // (the email was accepted and/or the row was saved to the leads Sheet):
+      // then the visitor moves to /contact/thankyou, which has its own address for
+      // conversion tracking. The page knows who wrote from what is passed here.
       if (response.ok && data && data.ok === true) {
-        setSentTo({ name: values.name.trim().split(" ")[0], email: values.email.trim() });
-        setValues(EMPTY);
-        startedAt.current = Date.now();
-        setState("sent");
+        navigate("/contact/thankyou", { state: { sent: true, name: values.name.trim().split(" ")[0], email: values.email.trim() } });
         return;
       }
       if (data && data.errors) setErrors(data.errors);
@@ -189,21 +204,8 @@ const EnquiryForm = () => {
     send();
   };
 
-  if (state === "sent") {
-    return (
-      <div className="ct-done" role="status" tabIndex={-1} ref={done}>
-        <span className="ct-done-tick" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-        </span>
-        <h2>Hello received{sentTo.name ? `, ${sentTo.name}` : ""}.</h2>
-        <p>Your enquiry has been sent to our team. We’ll reply to <strong>{sentTo.email}</strong>.</p>
-        <button type="button" className="text-link" onClick={() => setState("idle")}>Send another enquiry</button>
-      </div>
-    );
-  }
-
   const sending = state === "sending";
-  const mailBody = encodeURIComponent(`${values.message}\n\n${values.name}${values.company ? `, ${values.company}` : ""}`);
+  const mailBody = encodeURIComponent(`${values.message}\n\n${values.name}${values.company ? `, ${values.company}` : ""}${values.phone.trim() ? `\n${values.phone.trim()}` : ""}`);
 
   return (
     <form className="ct-form" onSubmit={onSubmit} noValidate ref={form} aria-busy={sending}>
@@ -229,15 +231,31 @@ const EnquiryForm = () => {
 
       <p className="ct-line">
         My budget is around{" "}
-        <Blank id={`${id}-budget`} label="Project budget (optional)" name="budget" type="text" placeholder="optional" maxLength={60} value={values.budget} onChange={set("budget")} />
-        {" "}and you can reach me at{" "}
-        <Blank id={`${id}-email`} label="Email address" name="email" type="email" inputMode="email" autoComplete="email" placeholder="your email address" maxLength={120} wide value={values.email} onChange={set("email")} error={errors.email} /><span className="ct-dot">.</span>
+        <Blank id={`${id}-budget`} label="Project budget (optional)" name="budget" type="text" placeholder="optional" maxLength={60} value={values.budget} onChange={set("budget")} /><span className="ct-dot">.</span>
+      </p>
+
+      <p className="ct-line">
+        You can reach me at{" "}
+        <Blank id={`${id}-email`} label="Email address" name="email" type="email" inputMode="email" autoComplete="email" placeholder="your email address" maxLength={120} wide value={values.email} onChange={set("email")} error={errors.email} />
+        {" "}or on{" "}
+        <Blank id={`${id}-phone`} label="Mobile number" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="your mobile number" maxLength={24} value={values.phone} onChange={set("phone")} error={errors.phone} /><span className="ct-dot">.</span>
       </p>
 
       <div className={"ct-area" + (errors.message ? " has-error" : "")}>
         <label className="ct-line" htmlFor={`${id}-message`}>Here’s what I have in mind:</label>
         <textarea id={`${id}-message`} name="message" rows={4} maxLength={4000} placeholder="Tell us about your project" value={values.message} onChange={set("message")} aria-invalid={errors.message ? "true" : undefined} aria-describedby={errors.message ? `${id}-message-err` : undefined} />
         {errors.message && <span className="ct-err" id={`${id}-message-err`}>{errors.message}</span>}
+      </div>
+
+      <div className={"ct-consent" + (errors.consent ? " has-error" : "")}>
+        <label htmlFor={`${id}-consent`}>
+          <input id={`${id}-consent`} type="checkbox" name="consent" checked={values.consent} onChange={set("consent")} aria-invalid={errors.consent ? "true" : undefined} aria-describedby={errors.consent ? `${id}-consent-err` : undefined} />
+          <span className="ct-tick" aria-hidden="true">
+            <svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
+          </span>
+          <span>I agree to be contacted by CUCU Advertising by email, phone or WhatsApp about my enquiry.</span>
+        </label>
+        {errors.consent && <span className="ct-err" id={`${id}-consent-err`}>{errors.consent}</span>}
       </div>
 
       {/* Not for people. Hidden from sight and from assistive technology. */}
@@ -269,8 +287,33 @@ const EnquiryForm = () => {
   );
 };
 
+/* Questions people ask before getting in touch. Each opens in place. */
+const Faqs = () => (
+  <section className="ct-faq" aria-labelledby="ct-faq-title">
+    <div className="ct-faq-head">
+      <Reveal as="span" className="eyebrow">FAQs</Reveal>
+      <Lines as="h2" id="ct-faq-title">
+        <>Questions,</>
+        <span className="dim">answered.</span>
+      </Lines>
+    </div>
+    <Reveal className="ct-faq-list" delay={120}>
+      {CONTACT_FAQS.map(({ q, a }, i) => (
+        <details className="ct-faq-item" key={q}>
+          <summary>
+            <span className="ct-faq-num">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="ct-faq-q">{q}</h3>
+            <span className="ct-faq-icon" aria-hidden="true" />
+          </summary>
+          <p className="ct-faq-a">{a}</p>
+        </details>
+      ))}
+    </Reveal>
+  </section>
+);
+
 export const ContactPage = () => {
-  useSeo(SEO.contact);
+  useSeo({ ...SEO.contact, jsonLd: contactFaqSchema });
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -307,6 +350,8 @@ export const ContactPage = () => {
             <EnquiryForm />
           </Reveal>
         </section>
+
+        <Faqs />
 
         {/* Email — the black chapter */}
         <section className="ct-mail">

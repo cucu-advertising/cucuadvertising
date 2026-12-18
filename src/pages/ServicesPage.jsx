@@ -108,7 +108,7 @@ export const ServicesPage = () => {
               <Reveal delay={250}>
                 <Magnetic>
                   <Link to="/contact" className="pill dark pg-pill-arrow">
-                    <Roll>Let’s Build</Roll>
+                    <Roll>Let’s Connect</Roll>
                     <Arrow />
                   </Link>
                 </Magnetic>

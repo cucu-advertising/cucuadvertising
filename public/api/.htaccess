@@ -1,5 +1,5 @@
 # Settings files are never served to a browser.
-<FilesMatch "^enquiry-config(\.sample)?\.php$">
+<FilesMatch "^(enquiry-config(\.sample)?|sheet-config)\.php$">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.md$">

@@ -17,6 +17,7 @@ const explore = [
   ["About", "/about"],
   ["Clients", "/clients"],
   ["Careers", "/careers"],
+  ["Blogs", "/blogs"],
 ];
 
 const socials = [
@@ -253,7 +254,7 @@ export const SiteFooter = () => {
             <Reveal delay={250} className="sf-cta-wrap">
               <Magnetic strength={0.3}>
                 <Link to="/contact" className="sf-cta">
-                  <span className="sf-cta-label">Let’s Build</span>
+                  <span className="sf-cta-label">Let’s Connect</span>
                   <svg className="sf-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M6 18 18 6M8 6h10v10" />
                   </svg>

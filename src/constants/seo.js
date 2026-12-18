@@ -59,7 +59,13 @@ export const SEO = {
     keywords:
       "ad film services in hyderabad, best ad film agency in hyderabad, ad film agencies in hyderabad, ad film makers in hyderabad, ad film making companies in hyderabad, best brand designing company, branding agency in hyderabad",
   },
-  // Ready for when a blog is added at /blogs. Nothing uses it yet.
+  // Pages the SEO sheet gives canonical addresses for but no copy yet: they
+  // get their own title and canonical; add a description and keywords here
+  // when the copy is ready.
+  showcase: { path: "/showcase", title: "Showcase | CUCU Advertising" },
+  clients: { path: "/clients", title: "Clients | CUCU Advertising" },
+  team: { path: "/team", title: "Our Team | CUCU Advertising" },
+  // The blog list at /blogs.
   blogs: {
     path: "/blogs",
     title: "App & Website Design Company in Hyderabad | Corporate Ad Films Services - Blogs",

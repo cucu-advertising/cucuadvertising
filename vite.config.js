@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import { SEO, SITE } from './src/constants/seo.js'
+import { blogs } from './src/constants/blogs.js'
 
 // Reads a data module from src/constants without running the app: image
 // imports become plain strings, and the named exports are returned.
@@ -20,7 +21,7 @@ const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repla
 //  - index.html gets the homepage's title, description and keywords from
 //    src/constants/seo.js, so crawlers see them before any script runs.
 //  - robots.txt and sitemap.xml are written into every build, listing the main
-//    pages, every project page and every open job.
+//    pages, every project page, every open job and every blog post.
 const seoFiles = () => ({
   name: 'cucu-seo-files',
   transformIndexHtml(html) {
@@ -34,14 +35,17 @@ const seoFiles = () => ({
     const { jobs } = loadData('src/constants/jobs.js', ['jobs'])
     const paths = [
       ['/', '1.0'], ['/portfolio', '0.9'], ['/services', '0.8'], ['/about', '0.8'], ['/contact', '0.8'], ['/careers', '0.6'],
+      ['/showcase', '0.6'], ['/clients', '0.6'], ['/careers/apply', '0.4'],
       ...allProjects.filter((p) => !p.disableDetail).map((p) => [`/project/${p.slug || slugify(p.title)}`, '0.7']),
       // Only published roles: closed ones are never announced to search engines.
       ...jobs.filter((j) => j.open).map((j) => [`/careers/${j.slug}`, '0.5']),
+      ['/blogs', '0.7'],
+      ...blogs.map((b) => [`/blogs/${b.slug}`, '0.6', b.updated || b.date]),
     ]
     const today = new Date().toISOString().slice(0, 10)
-    const urls = paths.map(([p, pr]) => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n')
+    const urls = paths.map(([p, pr, mod]) => `  <url><loc>${SITE}${p}</loc><lastmod>${mod || today}</lastmod><priority>${pr}</priority></url>`).join('\n')
     this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` })
-    this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n` })
+    this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nDisallow:\nDisallow: /cgi-bin/\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n` })
   },
 })
 
